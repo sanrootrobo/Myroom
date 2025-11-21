@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Drawer Manager</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🗄️ Drawer Manager</h1>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('map')">🗺️ Map</button>
+      <button class="tab" onclick="showTab('search')">🔍 Search</button>
+      <button class="tab" onclick="showTab('add')">➕ Add Item</button>
+      <button class="tab" onclick="showTab('all')">📋 All Items</button>
+    </div>
+
+    <!-- Map Section -->
+    <div id="map" class="tab-content active">
+      <div class="map-container">
+        <h3 style="text-align: center; margin-top: 0; color: #58a6ff;">Room Layout</h3>
+        <svg class="room-svg" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <!-- Room outline -->
+          <rect x="50" y="50" width="700" height="500" fill="#161b22" stroke="#58a6ff" stroke-width="3"/>
+          
+          <!-- Labels -->
+          <text x="50" y="35" fill="#8b949e" font-size="12">Stairway Door</text>
+          <text x="400" y="35" fill="#8b949e" font-size="12" text-anchor="middle">BED</text>
+          <text x="720" y="35" fill="#8b949e" font-size="12">N →</text>
+          <text x="760" y="350" fill="#8b949e" font-size="12">Door</text>
+          
+          <!-- Left side: Multi-Royal -->
+          <g class="drawer-item" data-drawer="M" style="cursor: pointer;">
+            <rect x="60" y="100" width="80" height="180" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="100" y="195" fill="#58a6ff" font-size="16" font-weight="bold" text-anchor="middle">M</text>
+          </g>
+          
+          <!-- Bottom left section -->
+          <g class="drawer-item" data-drawer="A" style="cursor: pointer;">
+            <rect x="60" y="400" width="100" height="50" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="110" y="430" fill="#58a6ff" font-size="16" font-weight="bold" text-anchor="middle">AC</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="F" style="cursor: pointer;">
+            <rect x="60" y="460" width="100" height="50" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="110" y="490" fill="#58a6ff" font-size="16" font-weight="bold" text-anchor="middle">AF</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="O" style="cursor: pointer;">
+            <rect x="60" y="520" width="100" height="20" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="110" y="535" fill="#58a6ff" font-size="12" font-weight="bold" text-anchor="middle">O</text>
+          </g>
+          
+          <!-- Center bottom: Closet (B) -->
+          <g class="drawer-item" data-drawer="B" style="cursor: pointer;">
+            <rect x="250" y="450" width="150" height="90" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="325" y="500" fill="#58a6ff" font-size="16" font-weight="bold" text-anchor="middle">B</text>
+          </g>
+          
+          <!-- Center circles (numbered 4, 5, 6, 1, 6) -->
+          <g class="drawer-item" data-drawer="4" style="cursor: pointer;">
+            <circle cx="450" cy="480" r="20" fill="#1c2128" stroke="#388bfd" stroke-width="2"/>
+            <text x="450" y="487" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">4</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="5" style="cursor: pointer;">
+            <circle cx="490" cy="480" r="20" fill="#1c2128" stroke="#388bfd" stroke-width="2"/>
+            <text x="490" y="487" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="6" style="cursor: pointer;">
+            <circle cx="530" cy="480" r="20" fill="#1c2128" stroke="#388bfd" stroke-width="2"/>
+            <text x="530" y="487" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">6</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="1" style="cursor: pointer;">
+            <circle cx="570" cy="480" r="20" fill="#1c2128" stroke="#388bfd" stroke-width="2"/>
+            <text x="570" y="487" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">1</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="D" style="cursor: pointer;">
+            <circle cx="650" cy="500" r="25" fill="#1c2128" stroke="#388bfd" stroke-width="2"/>
+            <text x="650" y="508" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">D</text>
+          </g>
+          
+          <!-- Right side vertical stack -->
+          <g class="drawer-item" data-drawer="U" style="cursor: pointer;">
+            <rect x="630" y="100" width="110" height="60" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="685" y="135" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">UPPER RACK</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="C" style="cursor: pointer;">
+            <rect x="630" y="170" width="110" height="60" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="685" y="205" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">COUCH</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="V" style="cursor: pointer;">
+            <rect x="630" y="240" width="110" height="60" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="685" y="265" fill="#58a6ff" font-size="12" font-weight="bold" text-anchor="middle">MOVING</text>
+            <text x="685" y="280" fill="#58a6ff" font-size="12" font-weight="bold" text-anchor="middle">SHELF</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="T" style="cursor: pointer;">
+            <rect x="630" y="310" width="110" height="60" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="685" y="335" fill="#58a6ff" font-size="12" font-weight="bold" text-anchor="middle">COUCH</text>
+            <text x="685" y="350" fill="#58a6ff" font-size="12" font-weight="bold" text-anchor="middle">TABLE</text>
+          </g>
+          
+          <g class="drawer-item" data-drawer="P" style="cursor: pointer;">
+            <rect x="630" y="380" width="110" height="60" fill="#1c2128" stroke="#388bfd" stroke-width="2" rx="4"/>
+            <text x="685" y="415" fill="#58a6ff" font-size="14" font-weight="bold" text-anchor="middle">PC DESK</text>
+          </g>
+        </svg>
+
+        <div class="drawer-details" id="drawerDetails">
+          <div class="empty-state">
+            👆 Click on any drawer to view its contents
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Section -->
+    <div id="search" class="tab-content">
+      <input type="text" id="searchInput" placeholder="Search items..." />
+      <table id="resultTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Drawer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" style="text-align:center;">Start typing to search...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Section -->
+    <div id="add" class="tab-content">
+      <input type="text" id="itemName" placeholder="Item name" />
+      <input type="text" id="itemDrawer" placeholder="Drawer (M, A, F, O, B, U, C, V, T, P, D, 1, 4, 5, 6)" maxlength="2" />
+      <button id="addBtn">Add Item</button>
+      <p id="msg"></p>
+    </div>
+
+    <!-- All Items Section -->
+    <div id="all" class="tab-content">
+      <table id="allTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Drawer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" style="text-align:center;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const searchBody = document.querySelector("#resultTable tbody");
+    const allBody = document.querySelector("#allTable tbody");
+    const msg = document.getElementById("msg");
+    const drawerItems = document.querySelectorAll(".drawer-item");
+    const drawerDetails = document.getElementById("drawerDetails");
+
+    let selectedDrawer = null;
+    let allItemsCache = [];
+
+    // Load all items on page load
+    loadAllItemsCache();
+
+    // 🗺️ Map interaction
+    drawerItems.forEach(item => {
+      const group = item;
+      const rect = group.querySelector('rect, circle');
+      const originalFill = rect.getAttribute('fill');
+      
+      item.addEventListener('mouseenter', () => {
+        if (!item.classList.contains('selected')) {
+          rect.setAttribute('fill', '#21262d');
+        }
+      });
+      
+      item.addEventListener('mouseleave', () => {
+        if (!item.classList.contains('selected')) {
+          rect.setAttribute('fill', originalFill);
+        }
+      });
+      
+      item.addEventListener("click", async () => {
+        const drawer = item.dataset.drawer;
+        
+        // Update selected state
+        drawerItems.forEach(d => {
+          d.classList.remove('selected');
+          const r = d.querySelector('rect, circle');
+          r.setAttribute('fill', '#1c2128');
+        });
+        
+        item.classList.add('selected');
+        rect.setAttribute('fill', '#1f6feb');
+        selectedDrawer = drawer;
+
+        // Fetch items for this drawer
+        await loadDrawerItems(drawer);
+      });
+    });
+
+    async function loadAllItemsCache() {
+      try {
+        const res = await fetch('/all');
+        allItemsCache = await res.json();
+      } catch (err) {
+        console.error('Failed to load items:', err);
+      }
+    }
+
+    async function loadDrawerItems(drawer) {
+      try {
+        // Filter items by drawer from cache
+        const drawerItems = allItemsCache.filter(item => 
+          item.drawer.toUpperCase() === drawer.toUpperCase()
+        );
+
+        // Display results
+        if (drawerItems.length === 0) {
+          drawerDetails.innerHTML = `
+            <h3>Drawer ${drawer}</h3>
+            <div class="empty-state">No items found in this drawer</div>
+          `;
+        } else {
+          const itemsList = drawerItems.map(item => `
+            <li>
+              <span class="item-name">${item.name}</span>
+              <span class="item-id">#${item.id}</span>
+            </li>
+          `).join('');
+
+          drawerDetails.innerHTML = `
+            <h3>Drawer ${drawer} <span style="color: #8b949e; font-weight: normal; font-size: 14px;">(${drawerItems.length} items)</span></h3>
+            <ul class="drawer-items-list">
+              ${itemsList}
+            </ul>
+          `;
+        }
+      } catch (err) {
+        drawerDetails.innerHTML = `
+          <h3>Error</h3>
+          <div class="empty-state">Failed to load items</div>
+        `;
+      }
+    }
+
+    // 🔍 Dynamic search
+    searchInput.addEventListener("input", async () => {
+      const q = searchInput.value.trim();
+      const res = await fetch("/search?q=" + encodeURIComponent(q));
+      const data = await res.json();
+      renderTable(data, searchBody);
+    });
+
+    // ➕ Add item
+    document.getElementById("addBtn").addEventListener("click", async () => {
+      const name = document.getElementById("itemName").value.trim();
+      const drawer = document.getElementById("itemDrawer").value.trim().toUpperCase();
+
+      if (!name || drawer.length === 0 || drawer.length > 2) {
+        msg.textContent = "⚠️ Please enter valid data.";
+        msg.style.color = "orange";
+        return;
+      }
+
+      const res = await fetch("/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, drawer })
+      });
+
+      if (res.ok) {
+        msg.textContent = "✅ Item added!";
+        msg.style.color = "green";
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemDrawer").value = "";
+        
+        // Refresh cache
+        await loadAllItemsCache();
+        
+        // Refresh current view if needed
+        if (document.getElementById("all").classList.contains("active")) {
+          loadAllItems();
+        }
+        if (selectedDrawer) {
+          loadDrawerItems(selectedDrawer);
+        }
+      } else {
+        msg.textContent = "❌ Error adding item.";
+        msg.style.color = "red";
+      }
+    });
+
+    // 📦 Load all items
+    async function loadAllItems() {
+      const res = await fetch("/all");
+      const data = await res.json();
+      renderTable(data, allBody);
+    }
+
+    // 🧭 Switch between tabs
+    function showTab(tabName) {
+      document.querySelectorAll(".tab, .tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add("active");
+      document.getElementById(tabName).classList.add("active");
+
+      if (tabName === "all") {
+        loadAllItems();
+      }
+    }
+
+    // 📋 Table rendering helper
+    function renderTable(items, tbody) {
+      tbody.innerHTML = "";
+      if (items.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='3' style='text-align:center;'>No items found</td></tr>";
+        return;
+      }
+      for (const it of items) {
+        tbody.innerHTML += `<tr><td>${it.id}</td><td>${it.name}</td><td>${it.drawer}</td></tr>`;
+      }
+    }
+  </script>
+</body>
+</html>

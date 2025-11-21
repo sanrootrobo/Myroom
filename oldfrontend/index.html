@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Drawer Manager</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🗄️ Drawer Manager</h1>
+
+    <div class="tabs">
+      <button class="tab active" onclick="showTab('search')">Search</button>
+      <button class="tab" onclick="showTab('add')">Add Item</button>
+      <button class="tab" onclick="showTab('all')">All Items</button>
+    </div>
+
+    <!-- Search Section -->
+    <div id="search" class="tab-content active">
+      <input type="text" id="searchInput" placeholder="Search items..." />
+      <table id="resultTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Drawer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" style="text-align:center;">Start typing to search...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add Section -->
+    <div id="add" class="tab-content">
+      <input type="text" id="itemName" placeholder="Item name" />
+      <input type="text" id="itemDrawer" placeholder="Drawer (A-Z)" maxlength="1" />
+      <button id="addBtn">Add Item</button>
+      <p id="msg"></p>
+    </div>
+
+    <!-- All Items Section -->
+    <div id="all" class="tab-content">
+      <table id="allTable">
+        <thead>
+          <tr><th>ID</th><th>Name</th><th>Drawer</th></tr>
+        </thead>
+        <tbody>
+          <tr><td colspan="3" style="text-align:center;">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("searchInput");
+    const searchBody = document.querySelector("#resultTable tbody");
+    const allBody = document.querySelector("#allTable tbody");
+    const msg = document.getElementById("msg");
+
+    // 🔍 Dynamic search
+    searchInput.addEventListener("input", async () => {
+      const q = searchInput.value.trim();
+      const res = await fetch("/search?q=" + encodeURIComponent(q));
+      const data = await res.json();
+      renderTable(data, searchBody);
+    });
+
+    // ➕ Add item
+    document.getElementById("addBtn").addEventListener("click", async () => {
+      const name = document.getElementById("itemName").value.trim();
+      const drawer = document.getElementById("itemDrawer").value.trim().toUpperCase();
+
+      if (!name || drawer.length !== 1) {
+        msg.textContent = "⚠️ Please enter valid data.";
+        msg.style.color = "orange";
+        return;
+      }
+
+      const res = await fetch("/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, drawer })
+      });
+
+      if (res.ok) {
+        msg.textContent = "✅ Item added!";
+        msg.style.color = "green";
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemDrawer").value = "";
+        // Refresh all items instantly after adding
+        if (document.getElementById("all").classList.contains("active")) {
+          loadAllItems();
+        }
+      } else {
+        msg.textContent = "❌ Error adding item.";
+        msg.style.color = "red";
+      }
+    });
+
+    // 📦 Load all items
+    async function loadAllItems() {
+      const res = await fetch("/all");
+      const data = await res.json();
+      renderTable(data, allBody);
+    }
+
+    // 🧭 Switch between tabs
+    function showTab(tabName) {
+      document.querySelectorAll(".tab, .tab-content").forEach(el => el.classList.remove("active"));
+      document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add("active");
+      document.getElementById(tabName).classList.add("active");
+
+      if (tabName === "all") {
+        loadAllItems(); // auto-load when switching to “All Items”
+      }
+    }
+
+    // 📋 Table rendering helper
+    function renderTable(items, tbody) {
+      tbody.innerHTML = "";
+      if (items.length === 0) {
+        tbody.innerHTML = "<tr><td colspan='3' style='text-align:center;'>No items found</td></tr>";
+        return;
+      }
+      for (const it of items) {
+        tbody.innerHTML += `<tr><td>${it.id}</td><td>${it.name}</td><td>${it.drawer}</td></tr>`;
+      }
+    }
+  </script>
+</body>
+</html>
+
